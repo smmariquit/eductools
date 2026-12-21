@@ -3,7 +3,7 @@
 // title, meta tags, canonical and body text without running JavaScript.
 // The React app (createRoot) replaces the static body once it boots.
 // Needs Chrome. Set CHROME_PATH if it is not at /usr/bin/google-chrome.
-import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 import { preview } from "vite";
@@ -14,7 +14,12 @@ const dist = join(root, "dist");
 const MIN_WORDS = 150;
 const CONCURRENCY = 4;
 
-const routes = [...readFileSync(join(root, "public/sitemap.xml"), "utf8").matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+const sitemapRoutes = [...readFileSync(join(root, "public/sitemap.xml"), "utf8").matchAll(/<loc>https:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
+// Tool writeups at /blog/<slug> are not in the sitemap but are linked from /blog, and canonicalize to the visualizer page.
+const writeupRoutes = readdirSync(join(root, "src/content/deep-dives"))
+	.filter((f) => f.endsWith(".mdx"))
+	.map((f) => `/blog/${f.replace(".mdx", "")}`);
+const routes = [...new Set([...sitemapRoutes, ...writeupRoutes])];
 const template = readFileSync(join(dist, "index.html"), "utf8");
 
 // The shell's own title and description are not page tags.
