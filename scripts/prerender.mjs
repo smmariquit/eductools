@@ -33,7 +33,7 @@ const browser = await puppeteer.launch({
 	args: ["--no-sandbox", "--enable-unsafe-swiftshader"],
 });
 
-async function render(route) {
+async function render(route, strict = true) {
 	const page = await browser.newPage();
 	try {
 		await page.setBypassServiceWorker(true);
@@ -59,8 +59,8 @@ async function render(route) {
 			words: document.getElementById("root").innerText.split(/\s+/).filter(Boolean).length,
 		}));
 		out.tags = out.tags.filter((t) => !shellTags.includes(t));
-		if (!out.tags.some((t) => t.startsWith("<title")) || !out.tags.some((t) => t.includes('rel="canonical"'))) throw new Error(`${route} lacks its own title or canonical`);
-		if (out.words < MIN_WORDS) throw new Error(`${route} has only ${out.words} words`);
+		if (strict && (!out.tags.some((t) => t.startsWith("<title")) || !out.tags.some((t) => t.includes('rel="canonical"')))) throw new Error(`${route} lacks its own title or canonical`);
+		if (strict && out.words < MIN_WORDS) throw new Error(`${route} has only ${out.words} words`);
 		return out;
 	} finally {
 		await page.close();
@@ -79,24 +79,31 @@ async function renderWithRetry(route) {
 }
 
 const results = new Map();
+// Cloudflare serves dist/404.html with a 404 status for unknown paths.
+const notFound = render("/__404", false);
 const queue = [...routes];
-await Promise.all(
-	Array.from({ length: CONCURRENCY }, async () => {
+const [nf] = await Promise.all([
+	notFound,
+	...Array.from({ length: CONCURRENCY }, async () => {
 		for (let route = queue.shift(); route; route = queue.shift()) results.set(route, await renderWithRetry(route));
 	}),
-).finally(async () => {
+]).finally(async () => {
 	await browser.close();
 	await new Promise((r) => server.httpServer.close(r));
 });
 
-for (const [route, { tags, html }] of results) {
-	const doc = template
+const page = (tags, html) =>
+	template
 		.replace(/\s*<title>.*?<\/title>/s, "")
 		.replace(/\s*<meta name="description"[^>]*>/, "")
 		.replace("</head>", `    ${tags.join("\n    ")}\n  </head>`)
 		.replace(/(<div id="root">).*(<\/div>\s*<\/body>)/s, (_, open, close) => `${open}${html}${close}`);
+
+for (const [route, { tags, html }] of results) {
 	const file = route === "/" ? join(dist, "index.html") : join(dist, `${route}.html`);
 	mkdirSync(dirname(file), { recursive: true });
-	writeFileSync(file, doc);
+	writeFileSync(file, page(tags, html));
 }
+const tags404 = nf.tags.filter((t) => !t.includes('rel="canonical"') && !t.includes('property="og:url"'));
+writeFileSync(join(dist, "404.html"), page(tags404, nf.html));
 console.log(`prerender: ${results.size} routes`);

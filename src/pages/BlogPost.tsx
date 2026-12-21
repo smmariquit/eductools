@@ -15,6 +15,7 @@ import { LoadingIndicator } from '../components/ui/LoadingIndicator';
 
 const BlogPost = () => {
   const { id } = useParams<{ id: string }>();
+  const contentComponent = useMemo(() => (id ? getMdxComponent(id) : null), [id]);
 
   if (id && id !== resolveWriteupSlug(id)) {
     return <Navigate to={`/blog/${resolveWriteupSlug(id)}`} replace />;
@@ -22,8 +23,6 @@ const BlogPost = () => {
 
   const post = id ? findBlogPost(id) : null;
   const toolModule = post?.toolId ? visualizerModules.find((m) => m.id === post.toolId) : undefined;
-
-  const contentComponent = useMemo(() => (id ? getMdxComponent(id) : null), [id]);
 
   if (!post || !id) {
     return (
