@@ -1,10 +1,15 @@
 import { useEffect } from 'react';
-import { Outlet, Link } from 'react-router-dom';
+import { Outlet, Link, useLocation } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import Footer from './Footer';
 import CookieConsent from './CookieConsent';
 import PwaStatus from './PwaStatus';
 
+const SITE_ORIGIN = 'https://eduvisualsph.tech';
+
 const Layout = () => {
+  const { pathname } = useLocation();
+  const canonical = SITE_ORIGIN + (pathname === '/' ? '/' : pathname.replace(/\/$/, ''));
   // Crayon Cosmos is the sole design system.
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', 'crayon');
@@ -12,6 +17,16 @@ const Layout = () => {
 
   return (
     <div className="flex flex-col min-h-screen text-base-content font-sans">
+      <Helmet>
+        {/* BlogPost sets its own canonical, since tool writeups point at the visualizer page. */}
+        {!pathname.startsWith('/blog/') && <link rel="canonical" href={canonical} />}
+        {!pathname.startsWith('/blog/') && <meta property="og:url" content={canonical} />}
+        <meta property="og:site_name" content="EduVisualsPH" />
+        <meta property="og:type" content="website" />
+        <meta property="og:image" content={`${SITE_ORIGIN}/pwa-512x512.png`} />
+        <meta name="twitter:card" content="summary" />
+        <meta name="twitter:image" content={`${SITE_ORIGIN}/pwa-512x512.png`} />
+      </Helmet>
       <header className="bg-base-200 border-b border-base-300 py-4 shadow-sm">
         <div className="max-w-[1600px] w-full mx-auto px-4 md:px-8 flex justify-between items-center flex-nowrap gap-2 sm:gap-4">
           <div className="flex-shrink-0">

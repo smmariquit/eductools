@@ -1,5 +1,6 @@
 import { useParams, Link, Navigate } from 'react-router-dom';
 import React, { Suspense, useMemo } from 'react';
+import { Helmet } from 'react-helmet-async';
 import AdUnit from '../components/AdUnit';
 import { Figure } from '../components/content/Figure';
 import { StudyExamples } from '../components/content/StudyExamples';
@@ -33,8 +34,22 @@ const BlogPost = () => {
     );
   }
 
+  const fullTitle = `${post.title} | EduVisualsPH`;
+  // Tool writeups also render on the visualizer page, which is the canonical copy.
+  const canonical = `https://eduvisualsph.tech${toolModule ? toolModule.path : `/blog/${post.id}`}`;
+
   return (
     <div className="container mx-auto px-4 py-8 max-w-3xl">
+      <Helmet>
+        <title>{fullTitle}</title>
+        <meta name="description" content={post.excerpt} />
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:title" content={fullTitle} />
+        <meta property="og:description" content={post.excerpt} />
+        <meta name="twitter:title" content={fullTitle} />
+        <meta name="twitter:description" content={post.excerpt} />
+      </Helmet>
       <div className="mb-8 flex justify-between items-center">
         <Link to="/blog" className="btn btn-ghost">&larr; Back to Articles</Link>
         {post.toolId && toolModule && (

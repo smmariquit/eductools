@@ -5,7 +5,6 @@ import { Helmet } from 'react-helmet-async';
 const PrivacyPolicy = () => {
   const fullTitle = 'Privacy Policy & Data Processing Agreement | EduVisualsPH';
   const description = 'EduVisualsPH privacy policy compliant with the Philippine Data Privacy Act of 2012 (RA 10173). Learn how we protect your data.';
-  const ogImageUrl = `https://eductools.ph/api/og?title=${encodeURIComponent('Privacy Policy')}&desc=${encodeURIComponent(description.slice(0, 100))}`;
 
   return (
     <div className="w-full">
@@ -14,13 +13,8 @@ const PrivacyPolicy = () => {
         <meta name="description" content={description} />
         <meta property="og:title" content={fullTitle} />
         <meta property="og:description" content={description} />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="EduVisualsPH" />
-        <meta property="og:image" content={ogImageUrl} />
-        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={fullTitle} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={ogImageUrl} />
       </Helmet>
       <div className="mb-6">
         <Link to="/" className="btn btn-outline btn-sm">&larr; Back to Home</Link>
@@ -150,14 +144,14 @@ const PrivacyPolicy = () => {
               <tr>
                 <td><strong>Google AdSense (Advertising)</strong></td>
                 <td>Displaying contextual advertisements to sustain free access to the platform.</td>
-                <td>Google may use cookies for ad personalization per their policies. Users may opt out of personalized ads.</td>
+                <td>Google and its advertising partners may use cookies to show ads based on your visits to this site and other sites. You can opt out of personalized ads.</td>
                 <td><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="link link-primary">policies.google.com/privacy</a></td>
               </tr>
               <tr>
-                <td><strong>Vercel (Hosting)</strong></td>
+                <td><strong>Cloudflare (Hosting)</strong></td>
                 <td>Web hosting and content delivery network (CDN) for the platform.</td>
                 <td>Standard server access logs (anonymized IP, user agent).</td>
-                <td><a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer" className="link link-primary">vercel.com/legal/privacy-policy</a></td>
+                <td><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer" className="link link-primary">cloudflare.com/privacypolicy</a></td>
               </tr>
             </tbody>
           </table>
@@ -171,6 +165,14 @@ const PrivacyPolicy = () => {
           <li><strong>Analytics Cookies:</strong> PostHog may set cookies for session tracking. These are anonymized and contain no PII.</li>
           <li><strong>Advertising Cookies:</strong> Google AdSense may set cookies for ad delivery and personalization. You may manage your ad preferences at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>.</li>
         </ul>
+
+        <h3>6.1. Advertising and Third-Party Vendors</h3>
+        <p>
+          This site shows ads served by Google AdSense. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads to you based on your visit to this site and other sites on the internet.
+        </p>
+        <p>
+          You can opt out of personalized advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>. You can also opt out of some third-party vendors' use of cookies for personalized advertising at <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer">aboutads.info</a>. To learn how Google uses data from sites that use its services, see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.
+        </p>
 
         {/* ─── SECTION 7 ─── */}
         <h2>7. Rights of Data Subjects</h2>
@@ -228,7 +230,6 @@ const PrivacyPolicy = () => {
         <ul>
           <li><strong>Transport Layer Security (TLS):</strong> All data transmitted between your browser and our servers is encrypted via HTTPS.</li>
           <li><strong>No Server-Side Database:</strong> EduVisualsPH does not operate a user database. There is no centralized store of user information to breach.</li>
-          <li><strong>Content Security Policy (CSP):</strong> We implement CSP headers to prevent cross-site scripting (XSS) attacks.</li>
           <li><strong>Regular Dependency Audits:</strong> We monitor and update our software dependencies to patch known vulnerabilities.</li>
         </ul>
 
@@ -243,7 +244,7 @@ const PrivacyPolicy = () => {
 
         {/* ─── SECTION 11 ─── */}
         <h2>11. Cross-Border Data Transfers</h2>
-        <p>Some third-party services (PostHog, Google, Vercel) may process data outside the Philippines. Such transfers are conducted in compliance with <strong>Section 21 of RA 10173</strong>, ensuring that adequate levels of data protection are maintained by these international service providers through their respective data protection agreements and certifications.</p>
+        <p>Some third-party services (PostHog, Google, Cloudflare) may process data outside the Philippines. Such transfers are conducted in compliance with <strong>Section 21 of RA 10173</strong>, ensuring that adequate levels of data protection are maintained by these international service providers through their respective data protection agreements and certifications.</p>
 
         {/* ─── SECTION 12 ─── */}
         <h2>12. Changes to This Policy</h2>

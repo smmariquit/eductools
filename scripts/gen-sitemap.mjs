@@ -18,7 +18,6 @@ const staticPaths = [
 	"/",
 	"/blog",
 	"/units",
-	"/crayon",
 	"/about",
 	"/help",
 	"/contact",

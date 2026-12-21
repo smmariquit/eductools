@@ -27,7 +27,7 @@ const CookieConsent = () => {
           <div className="text-3xl hidden sm:block">🍪</div>
           <div className="text-sm text-base-content/80 leading-relaxed">
             <strong className="text-base-content block mb-1 text-base">Cookies on EduVisualsPH</strong>
-            We use cookies for analytics and advertising (Google Analytics & AdSense). No student or personal data you enter is collected: all computation runs entirely in your browser.{' '}
+            We use cookies for analytics and for advertising through Google AdSense. No student or personal data you enter is collected: all computation runs entirely in your browser.{' '}
             <Link to="/privacy" className="font-semibold underline text-[color:var(--link)] hover:text-[color:var(--link-hover)]">
               Privacy Policy
             </Link>

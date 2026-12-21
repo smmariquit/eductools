@@ -8,7 +8,7 @@ loosely aligned with the Department of Education's MATATAG curriculum. EduVisual
 runs as a Progressive Web App, works offline, and is built to be useful on a
 cheap phone with a weak connection.
 
-Live site: <https://eductools.ph>
+Live site: <https://eduvisualsph.tech>
 
 ## What's inside
 

@@ -19,6 +19,9 @@ if (posthogKey && posthogKey !== 'YOUR_POSTHOG_PROJECT_API_KEY') {
 // The PWA service worker is registered via the useRegisterSW hook in
 // <PwaStatus />, which also surfaces the offline-ready and update toasts.
 
+// Prerendered head tags are replaced by the ones React renders.
+document.head.querySelectorAll('[data-prerender]').forEach((el) => el.remove());
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <HelmetProvider>

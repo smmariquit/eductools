@@ -37,7 +37,6 @@ const VisualizerLayout = ({ title: fallbackTitle, description: fallbackDesc, chi
   const description = moduleInfo ? moduleInfo.description : fallbackDesc;
 
   const fullTitle = `${title} | EduVisualsPH`;
-  const ogImageUrl = `https://eductools.ph/api/og?title=${encodeURIComponent(title)}&desc=${encodeURIComponent(description.slice(0, 100))}`;
 
   const writeupComponent = useMemo(() => {
     if (!guideLink) return null;
@@ -57,13 +56,8 @@ const VisualizerLayout = ({ title: fallbackTitle, description: fallbackDesc, chi
         <meta name="description" content={description} />
         <meta property="og:title" content={fullTitle} />
         <meta property="og:description" content={description} />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="EduVisualsPH" />
-        <meta property="og:image" content={ogImageUrl} />
-        <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={fullTitle} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={ogImageUrl} />
       </Helmet>
       <div className="mb-6">
         <Link to="/" className="btn btn-outline btn-sm">&larr; Back to Modules</Link>

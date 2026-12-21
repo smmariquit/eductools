@@ -1,9 +1,14 @@
 import { Link } from 'react-router-dom';
+import { Helmet } from 'react-helmet-async';
 import { CrayonArt } from '../components/crayon';
 
 const NotFound = () => {
   return (
     <div className="flex flex-col items-center justify-center min-h-[60vh] text-center p-8">
+      <Helmet>
+        <title>Page Not Found | EduVisualsPH</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <CrayonArt name="rocket" size={120} animate="draw" className="mb-2" />
       <h1 className="text-8xl font-extrabold text-primary mb-4">404</h1>
       <h2 className="text-2xl font-bold text-base-content mb-2">Page Not Found</h2>
