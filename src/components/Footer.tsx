@@ -61,7 +61,6 @@ const Footer = () => {
           <header className="text-[color:var(--ink)] opacity-100 font-bold mb-4 uppercase tracking-wider text-sm">Company</header>
           <div className="flex flex-col gap-3 text-sm">
             <Link to="/about" className="link link-hover text-base-content hover:text-primary transition-colors font-medium">About Us</Link>
-            <Link to="/changelog" className="link link-hover text-base-content hover:text-primary transition-colors font-medium">Changelog</Link>
             <Link to="/help" className="link link-hover text-base-content hover:text-primary transition-colors font-medium">Help & FAQs</Link>
             <Link to="/contact" className="link link-hover text-base-content hover:text-primary transition-colors font-medium">Contact</Link>
           </div>

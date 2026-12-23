@@ -62,7 +62,7 @@ export const studyExamples: Record<string, string[]> = {
     'Same launch speed at 30° vs 60° — which goes farther?',
   ],
   'plate-tectonics': [
-    'What happens at the West Valley Fault (transform boundary).',
+    'What happens at the West Valley Fault, a strike-slip fault.',
     'Subduction at the Philippine Trench and why volcanoes line up behind it.',
   ],
   'wave-physics': [
@@ -74,7 +74,7 @@ export const studyExamples: Record<string, string[]> = {
     'Why UV can sunburn skin but FM radio passes through harmlessly.',
   ],
   photosynthesis: [
-    'Which factor limits the rate first: light, CO₂, or temperature?',
+    'Which factor limits the rate first: light, CO₂, or water?',
     'What the leaf makes vs what it needs as inputs.',
   ],
   'cell-division': [

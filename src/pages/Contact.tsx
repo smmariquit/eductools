@@ -18,7 +18,11 @@ const Contact = () => {
           <p className="lead text-xl">
             Questions, bug reports, and classroom feedback are welcome. I read every email.
           </p>
-          
+          <p>
+            EduVisualsPH is made by Simonee Ezekiel Mariquit. It is free, open source and not affiliated
+            with DepEd or any government agency.
+          </p>
+
           <div className="mt-8 space-y-6">
             <div>
               <h3 className="text-lg font-bold mb-2">Technical Support</h3>
@@ -33,6 +37,26 @@ const Contact = () => {
               <p className="mt-0">
                 Are you a teacher using EduVisualsPH in class?{' '}
                 <a href={MAILTO}>Email me</a> about topics you wish had a visualizer.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-bold mb-2">What to put in a bug report</h3>
+              <ul className="mt-0">
+                <li>The name of the tool or the address of the page</li>
+                <li>The values you entered</li>
+                <li>What you saw and what you expected to see</li>
+                <li>Your phone or computer and your browser</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-lg font-bold mb-2">Corrections</h3>
+              <p className="mt-0">
+                Factual errors get treated like bugs. If a number, formula or explanation looks wrong,
+                tell me which page it is on and include a source if you have one. You can also open an
+                issue on{' '}
+                <a href="https://github.com/smmariquit/eductools/issues" target="_blank" rel="noopener noreferrer">GitHub</a>.
               </p>
             </div>
           </div>

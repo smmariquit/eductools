@@ -5,11 +5,9 @@ import AdUnit from './AdUnit';
 import { Helmet } from 'react-helmet-async';
 import { visualizerModules } from '../data/registry';
 import { getVisualizerDates, getWriteupDates } from '../data/contentDates';
-import { getToolVersion } from '../data/versioning';
 import { ContentDatesLine } from './content/ContentDatesLine';
 import { StudyExamples } from './content/StudyExamples';
 import { WriteupExercises } from './content/WriteupExercises';
-import { ToolVersionPanel } from './versioning';
 import { getMdxComponent } from '../lib/writeupMdx';
 import { WriteupSkeleton } from './loading/WriteupSkeleton';
 import { LoadingIndicator } from './ui/LoadingIndicator';
@@ -47,7 +45,6 @@ const VisualizerLayout = ({ title: fallbackTitle, description: fallbackDesc, chi
   const writeupSlug = guideLink?.split('/').pop();
   const toolDates = moduleInfo ? getVisualizerDates(moduleInfo.id) : undefined;
   const writeupDates = writeupSlug ? getWriteupDates(writeupSlug) : undefined;
-  const toolVersion = moduleInfo ? getToolVersion(moduleInfo.id) : undefined;
 
   return (
     <div className="w-full">
@@ -67,7 +64,7 @@ const VisualizerLayout = ({ title: fallbackTitle, description: fallbackDesc, chi
         <div>
           <div className="flex items-center gap-2 mb-1">
             <h1 className="text-3xl font-bold text-primary">{title}</h1>
-            <div className="tooltip tooltip-bottom" data-tip="Copy link to this tool">
+            <div className="sm:tooltip sm:tooltip-bottom" data-tip="Copy link to this tool">
               <button
                 type="button"
                 onClick={handleCopyLink}
@@ -105,7 +102,7 @@ const VisualizerLayout = ({ title: fallbackTitle, description: fallbackDesc, chi
 
       {writeupComponent && (
         <div className="mt-16 pt-8 border-t border-base-300">
-          <article className="prose prose-lg dark:prose-invert max-w-none bg-base-200 p-8 md:p-12 rounded-2xl shadow-sm border border-base-300">
+          <article className="prose prose-lg dark:prose-invert max-w-none wrap-break-word prose-h1:text-3xl md:prose-h1:text-[2.666em] bg-base-200 p-8 md:p-12 rounded-2xl shadow-sm border border-base-300">
             <div className="not-prose mb-6 space-y-1">
               <p className="text-sm text-base-content/60 m-0">
                 By{' '}
@@ -136,12 +133,6 @@ const VisualizerLayout = ({ title: fallbackTitle, description: fallbackDesc, chi
       {adSlotId && (
         <div className="mt-8">
           <AdUnit slotId={adSlotId} format="auto" />
-        </div>
-      )}
-
-      {toolVersion && moduleInfo && (
-        <div className="mt-10 pt-6 border-t border-base-300/60">
-          <ToolVersionPanel toolTitle={title} record={toolVersion} className="mt-0" />
         </div>
       )}
     </div>

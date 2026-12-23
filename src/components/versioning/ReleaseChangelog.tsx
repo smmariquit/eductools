@@ -1,7 +1,6 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { formatISODate } from '../../utils/formatDate';
-import type { ReleaseEntry, ToolVersionRecord } from '../../data/versioning';
+import type { ReleaseEntry } from '../../data/versioning';
 import { VersionBadge } from './VersionBadge';
 
 export interface ReleaseChangelogProps {
@@ -10,7 +9,7 @@ export interface ReleaseChangelogProps {
 }
 
 /**
- * Semver release history — used on the site changelog page and per-tool panels.
+ * Semver release history — used on the site changelog page.
  */
 export const ReleaseChangelog: React.FC<ReleaseChangelogProps> = ({
   releases,
@@ -44,35 +43,3 @@ export const ReleaseChangelog: React.FC<ReleaseChangelogProps> = ({
     </div>
   );
 };
-
-export interface ToolVersionPanelProps {
-  toolTitle: string;
-  record: ToolVersionRecord;
-  className?: string;
-}
-
-/** Collapsible semver changelog on a visualizer page. */
-export const ToolVersionPanel: React.FC<ToolVersionPanelProps> = ({
-  toolTitle,
-  record,
-  className = '',
-}) => (
-  <details
-    className={`not-prose group mt-3 rounded-xl border border-base-300 bg-base-200/50 ${className}`.trim()}
-  >
-    <summary className="cursor-pointer list-none px-4 py-3 flex flex-wrap items-center gap-2 text-sm text-base-content/70 hover:text-base-content">
-      <VersionBadge version={record.version} size="sm" />
-      <span className="font-display font-semibold text-base-content">{toolTitle}</span>
-      <span className="text-base-content/60">changelog</span>
-      <span className="ml-auto text-xs text-base-content/50 group-open:hidden">Expand</span>
-    </summary>
-    <div className="px-4 pb-4 pt-1 border-t border-base-300/80">
-      <ReleaseChangelog releases={record.changelog} />
-      <p className="text-xs text-base-content/50 mt-3 mb-0">
-        <Link to="/changelog" className="link link-primary">
-          Site-wide changelog
-        </Link>
-      </p>
-    </div>
-  </details>
-);

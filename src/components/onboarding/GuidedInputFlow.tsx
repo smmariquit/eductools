@@ -83,7 +83,8 @@ export const GuidedInputFlow: React.FC<GuidedInputFlowProps> = ({
   const completedCount = steps.filter((s) => s.complete).length;
   const activeIndex = steps.findIndex((s) => !s.complete);
   const allComplete = activeIndex === -1;
-  const isReady = ready ?? allComplete;
+  // A pending confirm keeps the flow on screen so its button can render.
+  const isReady = ready ?? (allComplete && !awaitingVisualizationConfirm);
 
   const baseId = useId();
   const activeRef = useRef<HTMLDivElement | null>(null);

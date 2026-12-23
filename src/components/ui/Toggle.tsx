@@ -36,7 +36,7 @@ export const Toggle = <T extends string>({
 
   return (
     <div className={`flex justify-center ${className}`}>
-      <div className="join">
+      <div className="join max-w-full">
         {options.map((option) => {
           const isActive = value === option.value;
           const activeColorClass = option.activeColor ? colorClassMap[option.activeColor] : colorClassMap.primary;
@@ -47,7 +47,7 @@ export const Toggle = <T extends string>({
               key={option.value}
               type="button"
               onClick={() => onChange(option.value)} 
-              className={`join-item btn ${sizeClass} ${btnClass}`}
+              className={`join-item btn h-auto min-h-(--size) shrink whitespace-normal ${sizeClass} ${btnClass}`}
               aria-pressed={isActive}
             >
               {option.label}

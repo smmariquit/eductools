@@ -352,9 +352,9 @@ export const writeupExercises: Record<string, WriteupExercise[]> = {
       'Denser oceanic crust dives down; melting fuels volcanic arcs inland.',
     ),
     open(
-      'Where is the West Valley Fault on the map, and what kind of boundary is it?',
-      'Through Metro Manila area — a transform (strike-slip) fault.',
-      'Transform boundaries slide past each other; the West Valley Fault stores seismic strain.',
+      'Where is the West Valley Fault, and which way does it move?',
+      'It runs through the Metro Manila area and is a strike-slip fault, so its two sides slide past each other.',
+      'It moves the way a transform boundary does, but it is a fault and not a boundary between two plates. It stores seismic strain.',
     ),
     open(
       'Why do volcanoes often form behind a subduction trench?',
@@ -362,8 +362,8 @@ export const writeupExercises: Record<string, WriteupExercise[]> = {
       'Added water lowers melting point of overlying rock, feeding volcanic arcs.',
     ),
     open(
-      'Name one Philippine hazard linked to plate motion and one linked to a transform fault.',
-      'Subduction: volcanic eruptions or tsunamis. Transform: earthquakes along the West Valley Fault.',
+      'Name one Philippine hazard linked to plate motion and one linked to a strike-slip fault.',
+      'Subduction: volcanic eruptions or tsunamis. Strike-slip: earthquakes along the West Valley Fault.',
       'Different boundary types produce different hazard profiles.',
     ),
   ],
@@ -418,9 +418,9 @@ export const writeupExercises: Record<string, WriteupExercise[]> = {
       'When one input is scarce, raising others cannot speed the reaction until that bottleneck is fixed.',
     ),
     open(
-      'Reset CO₂ and raise temperature past the optimum. What happens to the rate curve?',
-      'Rate rises then falls — enzymes denature at high temperature.',
-      'Moderate heat speeds collisions; excessive heat damages chloroplast enzymes.',
+      'Keep light and CO₂ high, then lower soil water to zero. What happens to the rate?',
+      'The rate falls to zero because the stomata close.',
+      'With the stomata closed, CO₂ cannot get into the leaf.',
     ),
     open(
       'List the inputs and outputs of photosynthesis as shown in the tool.',
@@ -429,7 +429,7 @@ export const writeupExercises: Record<string, WriteupExercise[]> = {
     ),
     open(
       'Why does a plant not grow faster forever when you keep adding light?',
-      'Another factor (CO₂, temperature, or enzymes) eventually limits the rate.',
+      'Another factor (CO₂ or water in this tool) eventually limits the rate.',
       'Liebig’s law: growth is limited by the scarcest required resource.',
     ),
   ],

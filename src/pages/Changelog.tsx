@@ -20,6 +20,7 @@ const ChangelogPage = () => {
     <div className="max-w-4xl mx-auto py-12 px-4">
       <Helmet>
         <title>Changelog | EduVisualsPH</title>
+        <meta name="robots" content="noindex" />
         <meta
           name="description"
           content={`Release history for EduVisualsPH (v${SITE_VERSION}) and every interactive visualizer.`}
@@ -50,7 +51,7 @@ const ChangelogPage = () => {
           Tool versions
         </h2>
         <p className="text-base-content/70 mb-6 text-sm">
-          Current semver for each module. Open a tool and expand its changelog for full release notes.
+          Current semver for each module.
         </p>
         <div className="overflow-x-auto rounded-xl border border-base-300">
           <table className="table table-sm md:table-md">

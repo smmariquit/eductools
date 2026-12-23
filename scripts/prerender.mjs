@@ -19,7 +19,10 @@ const sitemapRoutes = [...readFileSync(join(root, "public/sitemap.xml"), "utf8")
 const writeupRoutes = readdirSync(join(root, "src/content/deep-dives"))
 	.filter((f) => f.endsWith(".mdx"))
 	.map((f) => `/blog/${f.replace(".mdx", "")}`);
-const routes = [...new Set([...sitemapRoutes, ...writeupRoutes])];
+// /changelog is noindex and out of the sitemap, but the URL still has to load.
+const routes = [...new Set([...sitemapRoutes, ...writeupRoutes, "/changelog"])];
+const NO_ADS = new Set(["/contact", "/help", "/terms", "/privacy", "/accessibility", "/changelog", "/blog"]);
+const withoutAds = (html) => html.replace(/\s*<script async src="https:\/\/pagead2[^>]*>\s*<\/script>/s, "");
 const template = readFileSync(join(dist, "index.html"), "utf8");
 
 // The shell's own title and description are not page tags.
@@ -102,12 +105,9 @@ const page = (tags, html) =>
 for (const [route, { tags, html }] of results) {
 	const file = route === "/" ? join(dist, "index.html") : join(dist, `${route}.html`);
 	mkdirSync(dirname(file), { recursive: true });
-	writeFileSync(file, page(tags, html));
+	writeFileSync(file, NO_ADS.has(route) ? withoutAds(page(tags, html)) : page(tags, html));
 }
 const tags404 = nf.tags.filter((t) => !t.includes('rel="canonical"') && !t.includes('property="og:url"'));
 // No ads on the error page.
-writeFileSync(
-	join(dist, "404.html"),
-	page(tags404, nf.html).replace(/\s*<script async src="https:\/\/pagead2[^>]*>\s*<\/script>/s, ""),
-);
+writeFileSync(join(dist, "404.html"), withoutAds(page(tags404, nf.html)));
 console.log(`prerender: ${results.size} routes`);

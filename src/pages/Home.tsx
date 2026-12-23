@@ -387,6 +387,10 @@ const Home = () => {
           front of a class. None of this replaces a good teacher. It just makes the abstract part a
           little less abstract.
         </p>
+        <p>
+          I also wrote about what a classroom really has to run these on. Read{' '}
+          <Link to="/blog/digital-divide" className="font-semibold underline text-[color:var(--link)]">What's actually plugged in at the other end</Link>.
+        </p>
         <Sources
           items={[
             { label: 'Department of Education, "MATATAG Curriculum"', href: 'https://www.deped.gov.ph/matatag/' },

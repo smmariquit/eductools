@@ -122,7 +122,7 @@ const scenarios: Record<Boundary, Scenario> = {
         description:
           'When the stress finally overcomes the friction, the rock snaps and slips suddenly, releasing the stored energy as an earthquake. Transform boundaries make no volcanoes.',
         phContext:
-          'The West Valley Fault runs through Metro Manila; a major slip is the basis of the feared "Big One" earthquake scenario.',
+          'The West Valley Fault under Metro Manila moves this way, though it is a fault and not a plate boundary. A major slip on it is the basis of the feared "Big One" earthquake scenario.',
       },
     ],
   },

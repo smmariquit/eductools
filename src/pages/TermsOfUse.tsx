@@ -32,13 +32,15 @@ const TermsOfUse = () => {
         <ul>
           <li>Interfere with or disrupt the performance of the website or servers.</li>
           <li>Attempt to gain unauthorized access to any portion of the site.</li>
-          <li>Reproduce, duplicate, or copy our interactive source code without attribution.</li>
+          <li>Redistribute our source code without keeping the notices the Apache License 2.0 requires.</li>
         </ul>
 
         <h2>4. Intellectual Property</h2>
         <p>
-          All content, visualizers, algorithms, and deep dive documentation created for EduVisualsPH are the intellectual property of the developers, 
-          unless otherwise stated (such as third-party open-source libraries like Three.js and React, which are governed by their respective licenses).
+          The EduVisualsPH code, including the visualizers and deep-dive articles, is published on{' '}
+          <a href="https://github.com/smmariquit/eductools" target="_blank" rel="noopener noreferrer">GitHub</a>{' '}
+          under the Apache License 2.0. You may use, copy, change and share it under the terms of that license.
+          Third-party material, such as open-source libraries and outside educational content, keeps its own license.
         </p>
 
         <h2>5. Disclaimer of Warranties</h2>

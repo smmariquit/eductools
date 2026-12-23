@@ -56,11 +56,11 @@ const TyphoonTrackerVisualizer = () => {
   }, []);
 
   const getTyphoonData = (speed: number) => {
-    if (speed < 62) return { category: 'Tropical Depression (TD)', surge: '< 0.5m', color: '#3b82f6', size: 60 };
-    if (speed <= 88) return { category: 'Tropical Storm (TS)', surge: '0.5m - 1.0m', color: '#10b981', size: 90 };
-    if (speed <= 117) return { category: 'Severe Tropical Storm (STS)', surge: '1.0m - 2.0m', color: '#f59e0b', size: 120 };
-    if (speed <= 184) return { category: 'Typhoon (TY)', surge: '2.0m - 3.0m', color: '#ef4444', size: 160 };
-    return { category: 'Super Typhoon (STY)', surge: '> 3.0m', color: 'var(--crayon-ink)', size: 220 };
+    if (speed < 62) return { category: 'Tropical Depression (TD)', color: '#3b82f6', size: 60 };
+    if (speed <= 88) return { category: 'Tropical Storm (TS)', color: '#10b981', size: 90 };
+    if (speed <= 117) return { category: 'Severe Tropical Storm (STS)', color: '#f59e0b', size: 120 };
+    if (speed <= 184) return { category: 'Typhoon (TY)', color: '#ef4444', size: 160 };
+    return { category: 'Super Typhoon (STY)', color: 'var(--crayon-ink)', size: 220 };
   };
 
   // PAGASA Tropical Cyclone Wind Signal (TCWS), 2022 wind-speed bands.
@@ -165,7 +165,7 @@ const TyphoonTrackerVisualizer = () => {
                 {signal.num === 0 ? '—' : `#${signal.num}`}
               </div>
               <div>
-                <div className="font-bold text-base-content">PAGASA {signal.label}</div>
+                <div className="font-bold text-base-content">PAGASA {signal.label} if this wind reached your town</div>
                 <p className="text-sm text-base-content/70 m-0">{signal.advice}</p>
               </div>
             </div>
@@ -215,11 +215,7 @@ const TyphoonTrackerVisualizer = () => {
                   <MeasuredValue value={pressure} unit="hPa" valueClassName="font-mono text-base" />
                 </div>
                 <div className="col-span-2">
-                  <span className="text-white/60 text-xs uppercase tracking-wider block">Est. Storm Surge</span>
-                  <strong className="font-mono text-base">{data.surge}</strong>
-                </div>
-                <div className="col-span-2">
-                  <span className="text-white/60 text-xs uppercase tracking-wider block">PAGASA Signal</span>
+                  <span className="text-white/60 text-xs uppercase tracking-wider block">Signal if this wind reached your town</span>
                   <strong className="font-mono text-base">{signal.num === 0 ? 'None' : `#${signal.num}`}</strong>
                 </div>
               </div>

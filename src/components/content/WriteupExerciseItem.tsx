@@ -98,9 +98,6 @@ export const WriteupExerciseItem: React.FC<WriteupExerciseItemProps> = ({ exerci
         </div>
       ) : (
         <div className="space-y-2">
-          <p className="m-0 text-xs text-base-content/55 italic">
-            Auto-check isn&apos;t available for this one yet.
-          </p>
           <details className="group">
             <summary className="cursor-pointer list-none text-sm text-primary hover:text-primary/80">
               <span className="font-medium">Show answer and why</span>

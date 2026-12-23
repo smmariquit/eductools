@@ -56,7 +56,7 @@ const BlogPost = () => {
         )}
       </div>
       
-      <article className="prose prose-lg dark:prose-invert max-w-none bg-base-100 p-8 md:p-12 rounded-2xl shadow-xl border border-base-200">
+      <article className="prose prose-lg dark:prose-invert max-w-none wrap-break-word prose-h1:text-3xl md:prose-h1:text-[2.666em] bg-base-100 p-8 md:p-12 rounded-2xl shadow-xl border border-base-200">
         {(() => {
           const author = post.author ?? DEFAULT_AUTHOR;
           return (

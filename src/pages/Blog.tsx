@@ -6,15 +6,17 @@ import { Helmet } from 'react-helmet-async';
 import { Pagination } from '../components/ui/Pagination';
 
 const POSTS_PER_PAGE = 6;
+// Standalone essays first, so page 1 (the only one crawlers see) links to them.
+const posts = [...blogPosts].sort((a, b) => Number(!!a.toolId) - Number(!!b.toolId));
 
 const Blog = () => {
   const fullTitle = 'Educational Insights Blog | EduVisualsPH';
   const description = 'Articles and updates on Philippine education technology, MATATAG curriculum alignment, and STEM pedagogy.';
 
   const [page, setPage] = useState(1);
-  const totalPages = Math.max(1, Math.ceil(blogPosts.length / POSTS_PER_PAGE));
+  const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE));
   const currentPage = Math.min(page, totalPages);
-  const pagedPosts = blogPosts.slice((currentPage - 1) * POSTS_PER_PAGE, currentPage * POSTS_PER_PAGE);
+  const pagedPosts = posts.slice((currentPage - 1) * POSTS_PER_PAGE, currentPage * POSTS_PER_PAGE);
 
   const handlePageChange = (next: number) => {
     setPage(next);

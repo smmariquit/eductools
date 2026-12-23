@@ -86,8 +86,8 @@ const PrivacyPolicy = () => {
                 <td>Anonymized at collection. No personal identifiers stored.</td>
               </tr>
               <tr>
-                <td><strong>Language &amp; Theme Preferences</strong></td>
-                <td>Storing your selected language (English/Filipino) and theme (Light/Dark) so the app remembers your preference.</td>
+                <td><strong>Cookie Notice Choice</strong></td>
+                <td>Remembering that you closed the cookie notice so it does not show again.</td>
                 <td>Stored locally on your device via <code>localStorage</code>. Never transmitted to any server.</td>
               </tr>
               <tr>
@@ -161,7 +161,7 @@ const PrivacyPolicy = () => {
         <h2>6. Cookies and Tracking Technologies</h2>
         <p>EduVisualsPH uses the following types of cookies and local storage mechanisms:</p>
         <ul>
-          <li><strong>Essential Cookies:</strong> Required for PWA service worker functionality and user preference storage (theme, language). These cannot be disabled without breaking core functionality.</li>
+          <li><strong>Essential Storage:</strong> The service worker keeps the site working offline, and <code>localStorage</code> remembers that you closed the cookie notice.</li>
           <li><strong>Analytics Cookies:</strong> PostHog may set cookies for session tracking. These are anonymized and contain no PII.</li>
           <li><strong>Advertising Cookies:</strong> Google AdSense may set cookies for ad delivery and personalization. You may manage your ad preferences at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>.</li>
         </ul>
