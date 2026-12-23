@@ -17,8 +17,8 @@ a Filipino translation, adding a visualizer, or writing a deep-dive article.
 Prerequisites: **Node.js 20+** and npm.
 
 ```bash
-git clone https://github.com/smmariquit/eduvisualsph.git
-cd eduvisualsph
+git clone https://github.com/smmariquit/eductools.git
+cd eductools
 npm install
 npm run dev
 ```

@@ -105,5 +105,9 @@ for (const [route, { tags, html }] of results) {
 	writeFileSync(file, page(tags, html));
 }
 const tags404 = nf.tags.filter((t) => !t.includes('rel="canonical"') && !t.includes('property="og:url"'));
-writeFileSync(join(dist, "404.html"), page(tags404, nf.html));
+// No ads on the error page.
+writeFileSync(
+	join(dist, "404.html"),
+	page(tags404, nf.html).replace(/\s*<script async src="https:\/\/pagead2[^>]*>\s*<\/script>/s, ""),
+);
 console.log(`prerender: ${results.size} routes`);

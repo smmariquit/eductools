@@ -164,7 +164,7 @@ const Home = () => {
         </div>
         <div className="flex-shrink-0 flex items-center gap-2">
           <a
-            href="https://github.com/smmariquit/eduvisualsph"
+            href="https://github.com/smmariquit/eductools"
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-ghost btn-sm border border-base-300 shadow-sm hover:shadow-md transition-shadow"
@@ -382,7 +382,7 @@ const Home = () => {
           The last piece is access. A school with a single shared projector and a temperamental
           connection should still be able to open these, so they load in any browser, keep working
           offline once cached, and cost nothing. The code is public on{' '}
-          <a href="https://github.com/smmariquit/eduvisualsph" target="_blank" rel="noopener noreferrer" className="font-semibold underline text-[color:var(--link)]">GitHub</a>,
+          <a href="https://github.com/smmariquit/eductools" target="_blank" rel="noopener noreferrer" className="font-semibold underline text-[color:var(--link)]">GitHub</a>,
           which means a teacher can check exactly what a simulation is doing before trusting it in
           front of a class. None of this replaces a good teacher. It just makes the abstract part a
           little less abstract.

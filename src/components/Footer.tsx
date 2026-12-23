@@ -4,7 +4,7 @@ import { GitHubMark } from './icons/GitHubMark';
 import { VersionBadge } from './versioning';
 import { SITE_VERSION } from '../data/versioning';
 
-const REPO_URL = 'https://github.com/smmariquit/eduvisualsph';
+const REPO_URL = 'https://github.com/smmariquit/eductools';
 
 const Footer = () => {
   return (

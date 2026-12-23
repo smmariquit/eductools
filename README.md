@@ -34,8 +34,8 @@ The app is a single-page Vite + React application.
 Prerequisites: **Node.js 20+** and npm.
 
 ```bash
-git clone https://github.com/smmariquit/eduvisualsph.git
-cd eduvisualsph
+git clone https://github.com/smmariquit/eductools.git
+cd eductools
 npm install
 npm run dev # Vite dev server (the main app)
 ```

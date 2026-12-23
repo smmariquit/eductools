@@ -68,14 +68,14 @@ const AboutUs = () => {
         <p>
           EduVisualsPH is free and open source. The entire codebase, including every visualizer
           and deep-dive article, lives on{' '}
-          <a href="https://github.com/smmariquit/eduvisualsph" target="_blank" rel="noopener noreferrer">GitHub</a>{' '}
+          <a href="https://github.com/smmariquit/eductools" target="_blank" rel="noopener noreferrer">GitHub</a>{' '}
           under the Apache License 2.0. We build in the open so teachers can verify how a simulation
           works, schools can self-host it, and developers can fix or extend it.
         </p>
         <p>
           Contributions are welcome, whether that is reporting a scientific inaccuracy, suggesting
           a new module, or opening a pull request. The{' '}
-          <a href="https://github.com/smmariquit/eduvisualsph/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">contributing guide</a>{' '}
+          <a href="https://github.com/smmariquit/eductools/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">contributing guide</a>{' '}
           explains the local setup, the writing and citation standards we hold articles to, and how
           to add a visualizer. Bundled educational content from third parties (for example PhET or
           CK-12) keeps its own license; see the README for details.

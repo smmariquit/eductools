@@ -76,7 +76,7 @@ const HelpFaq = () => {
               <p>
                 Each tool is tagged to the MATATAG grade band it targets (see the tags on the home page).
                 The curriculum guides in the{' '}
-                <a href="https://github.com/smmariquit/eduvisualsph" target="_blank" rel="noopener noreferrer">GitHub repo</a>{' '}
+                <a href="https://github.com/smmariquit/eductools" target="_blank" rel="noopener noreferrer">GitHub repo</a>{' '}
                 are the reference I use when deciding where a topic fits.
               </p>
             </div>
